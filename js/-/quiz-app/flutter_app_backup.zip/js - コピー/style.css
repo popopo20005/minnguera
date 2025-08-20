@@ -1,0 +1,199 @@
+body {
+    font-family: sans-serif;
+    margin: 20px;
+    background-color: #f4f4f4;
+}
+
+header, footer {
+    text-align: center;
+    padding: 10px;
+    background-color: #333;
+    color: #fff;
+    margin-bottom: 20px;
+}
+
+main {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+/* 各画面セクションの基本スタイル */
+.view {
+    display: none; /* 初期状態では非表示 */
+    border: 1px solid #ddd;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 5px;
+}
+
+/* アクティブな画面のみ表示 */
+.view.active {
+    display: block;
+}
+
+h2, h3 {
+    color: #333;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 5px;
+    margin-top: 0;
+}
+
+button {
+    padding: 10px 15px;
+    margin: 5px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+button:hover {
+    background-color: #0056b3;
+}
+
+button:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+}
+
+/* フォーム要素のスタイル */
+label {
+    display: inline-block;
+    margin-bottom: 5px;
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+input[type="text"],
+textarea,
+select {
+    width: calc(100% - 22px); /* paddingとborderを考慮 */
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box; /* paddingを含めてwidthを計算 */
+}
+
+textarea {
+    resize: vertical; /* 縦方向のみリサイズ可能 */
+}
+
+input[type="radio"] {
+    margin-right: 5px;
+}
+
+/* テーブルのスタイル */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+th, td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: left;
+}
+
+th {
+    background-color: #f2f2f2;
+}
+
+tbody tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+/* 特定エリアの調整 */
+#category-selection-area,
+#quiz-area,
+#quiz-end-area,
+#category-management-area,
+#problem-form-area,
+#problem-list-area,
+#import-export-area {
+    margin-bottom: 20px;
+    padding: 15px;
+    border: 1px dashed #eee;
+    border-radius: 4px;
+}
+
+#quiz-feedback {
+    margin-top: 15px;
+    padding: 10px;
+    border-radius: 4px;
+}
+
+#quiz-feedback.correct {
+    background-color: #d4edda;
+    border: 1px solid #c3e6cb;
+    color: #155724;
+}
+
+#quiz-feedback.incorrect {
+    background-color: #f8d7da;
+    border: 1px solid #f5c6cb;
+    color: #721c24;
+}
+
+hr {
+    margin: 20px 0;
+    border: 0;
+    border-top: 1px solid #eee;
+}
+
+/* ボタンのグループ化 */
+#quiz-area button,
+#problem-form-area button {
+    margin-right: 10px;
+}
+
+/* 編集・削除ボタン */
+.edit-btn, .delete-btn {
+    padding: 5px 10px;
+    font-size: 0.9em;
+    margin-right: 5px;
+}
+.edit-btn {
+    background-color: #ffc107;
+    color: #333;
+}
+.edit-btn:hover {
+    background-color: #e0a800;
+}
+.delete-btn {
+    background-color: #dc3545;
+}
+ .delete-btn:hover {
+     background-color: #c82333;
+ }
+
+ /* Styles for Sortable Table Headers */
+ .sortable-header {
+     cursor: pointer;
+     position: relative; /* For positioning the indicator */
+     padding-right: 20px; /* Make space for indicator */
+ }
+
+ .sortable-header .sort-indicator {
+     position: absolute;
+     right: 5px;
+     top: 50%;
+     transform: translateY(-50%);
+     font-size: 0.8em;
+     color: #999;
+ }
+
+ .sortable-header.sort-asc .sort-indicator::after {
+     content: ' ▲';
+     color: #333;
+ }
+
+ .sortable-header.sort-desc .sort-indicator::after {
+     content: ' ▼';
+     color: #333;
+ }

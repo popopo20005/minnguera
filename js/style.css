@@ -1,0 +1,263 @@
+:root {
+    --bg-color: #f4f4f4;
+    --text-color: #333;
+    --header-bg-color: #333;
+    --header-text-color: #fff;
+    --main-bg-color: #fff;
+    --main-border-color: #ddd;
+    --main-shadow-color: rgba(0,0,0,0.1);
+    --section-border-color: #eee;
+    --button-bg-color: #007bff;
+    --button-text-color: white;
+    --button-hover-bg-color: #0056b3;
+    --button-disabled-bg-color: #ccc;
+    --input-border-color: #ccc;
+    --table-header-bg-color: #f2f2f2;
+    --table-row-even-bg-color: #f9f9f9;
+    --feedback-correct-bg-color: #d4edda;
+    --feedback-correct-border-color: #c3e6cb;
+    --feedback-correct-text-color: #155724;
+    --feedback-incorrect-bg-color: #f8d7da;
+    --feedback-incorrect-border-color: #f5c6cb;
+    --feedback-incorrect-text-color: #721c24;
+    --link-color: #007bff;
+    --info-bg-color: #f9f9f9;
+    --sort-indicator-color: #999;
+    --sort-indicator-active-color: #333;
+}
+
+body.dark-mode {
+    --bg-color: #22272e; /* Darker background */
+    --text-color: #c9d1d9; /* Lighter text */
+    --header-bg-color: #1c2128; /* Darker header */
+    --header-text-color: #c9d1d9;
+    --main-bg-color: #2d333b; /* Darker main area */
+    --main-border-color: #444c56;
+    --main-shadow-color: rgba(0,0,0,0.3);
+    --section-border-color: #444c56;
+    --button-bg-color: #238636; /* Greenish button for dark mode */
+    --button-text-color: #fff;
+    --button-hover-bg-color: #2ea043;
+    --button-disabled-bg-color: #555;
+    --input-border-color: #555c64;
+    --table-header-bg-color: #373e47;
+    --table-row-even-bg-color: #323840;
+    --feedback-correct-bg-color: #234c30;
+    --feedback-correct-border-color: #2d643c;
+    --feedback-correct-text-color: #70c88b;
+    --feedback-incorrect-bg-color: #5e2a2e;
+    --feedback-incorrect-border-color: #883B42;
+    --feedback-incorrect-text-color: #f39099;
+    --link-color: #58a6ff; /* Lighter blue for links */
+    --info-bg-color: #373e47;
+    --sort-indicator-color: #768390;
+    --sort-indicator-active-color: #c9d1d9;
+}
+
+body {
+    font-family: sans-serif;
+    margin: 20px;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+}
+
+header, footer {
+    text-align: center;
+    padding: 10px;
+    background-color: var(--header-bg-color);
+    color: var(--header-text-color);
+    margin-bottom: 20px;
+}
+
+main {
+    background-color: var(--main-bg-color);
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px var(--main-shadow-color);
+}
+
+.view {
+    display: none; 
+    border: 1px solid var(--main-border-color);
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 5px;
+}
+
+.view.active {
+    display: block;
+}
+
+h2, h3 {
+    color: var(--text-color);
+    border-bottom: 2px solid var(--section-border-color);
+    padding-bottom: 5px;
+    margin-top: 0;
+}
+
+button {
+    padding: 10px 15px;
+    margin: 5px;
+    background-color: var(--button-bg-color);
+    color: var(--button-text-color);
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+button:hover {
+    background-color: var(--button-hover-bg-color);
+}
+
+button:disabled {
+    background-color: var(--button-disabled-bg-color);
+    cursor: not-allowed;
+}
+
+label {
+    display: inline-block;
+    margin-bottom: 5px;
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+input[type="text"],
+textarea,
+select {
+    width: calc(100% - 22px); 
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid var(--input-border-color);
+    border-radius: 4px;
+    box-sizing: border-box; 
+    background-color: var(--main-bg-color); /* Match main background */
+    color: var(--text-color); /* Match text color */
+}
+
+textarea {
+    resize: vertical; 
+}
+
+input[type="radio"] {
+    margin-right: 5px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+th, td {
+    border: 1px solid var(--main-border-color);
+    padding: 8px;
+    text-align: left;
+}
+
+th {
+    background-color: var(--table-header-bg-color);
+}
+
+tbody tr:nth-child(even) {
+    background-color: var(--table-row-even-bg-color);
+}
+
+#category-selection-area,
+#quiz-area,
+#quiz-end-area,
+#category-management-area,
+#problem-form-area,
+#problem-list-area,
+#import-export-area,
+#stats-view div, /* For stats summary and lists */
+#quiz-set-list-area,
+#quiz-set-editor-view div {
+    margin-bottom: 20px;
+    padding: 15px;
+    border: 1px dashed var(--section-border-color);
+    border-radius: 4px;
+}
+#csv-format-info { /* Specific styling for this div */
+    background-color: var(--info-bg-color) !important; /* Ensure it overrides general section style if needed */
+    border: 1px solid var(--input-border-color) !important;
+}
+
+
+#quiz-feedback {
+    margin-top: 15px;
+    padding: 10px;
+    border-radius: 4px;
+}
+
+#quiz-feedback.correct {
+    background-color: var(--feedback-correct-bg-color);
+    border: 1px solid var(--feedback-correct-border-color);
+    color: var(--feedback-correct-text-color);
+}
+
+#quiz-feedback.incorrect {
+    background-color: var(--feedback-incorrect-bg-color);
+    border: 1px solid var(--feedback-incorrect-border-color);
+    color: var(--feedback-incorrect-text-color);
+}
+
+hr {
+    margin: 20px 0;
+    border: 0;
+    border-top: 1px solid var(--section-border-color);
+}
+
+#quiz-area button,
+#problem-form-area button {
+    margin-right: 10px;
+}
+
+.edit-btn, .delete-btn, .start-quiz-set-btn, .sort-btn {
+    padding: 5px 10px;
+    font-size: 0.9em;
+    margin-right: 5px;
+}
+.edit-btn {
+    background-color: #ffc107; /* Keep specific colors or use variables */
+    color: #333;
+}
+.edit-btn:hover {
+    background-color: #e0a800;
+}
+.delete-btn {
+    background-color: #dc3545;
+}
+ .delete-btn:hover {
+     background-color: #c82333;
+ }
+
+a {
+    color: var(--link-color);
+}
+
+/* Styles for Sortable Table Headers */
+ .sortable-header {
+     cursor: pointer;
+     position: relative; 
+     padding-right: 20px; 
+ }
+
+ .sortable-header .sort-indicator {
+     position: absolute;
+     right: 5px;
+     top: 50%;
+     transform: translateY(-50%);
+     font-size: 0.8em;
+     color: var(--sort-indicator-color);
+ }
+
+ .sortable-header.sort-asc .sort-indicator::after {
+     content: ' ▲';
+     color: var(--sort-indicator-active-color);
+ }
+
+ .sortable-header.sort-desc .sort-indicator::after {
+     content: ' ▼';
+     color: var(--sort-indicator-active-color);
+ }

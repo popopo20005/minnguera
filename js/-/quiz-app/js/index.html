@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>○×クイズアプリ</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="existing-content">
+        <header>
+            <h1>○×クイズアプリ</h1>
+        </header>
+
+        <main>
+            <!-- メインメニュー -->
+            <section id="menu-view" class="view active">
+                <h2>メインメニュー</h2>
+                <button id="start-quiz-btn">クイズ開始</button>
+                <button id="edit-problems-btn">問題編集</button>
+                <button id="manage-quiz-sets-btn">問題集管理</button>
+                <button id="view-stats-btn">統計表示</button> <!-- Added Stats Button -->
+                <button id="view-history-btn">解答履歴</button>
+            </section>
+
+            <!-- 統計表示画面 (New Section) -->
+            <section id="stats-view" class="view">
+                <h2>統計表示</h2>
+                <div id="stats-summary">
+                    <p>総解答数: <span id="stats-total-answered">0</span></p>
+                    <p>総正解数: <span id="stats-total-correct">0</span></p>
+                    <p>全体正答率: <span id="stats-overall-accuracy">0</span>%</p>
+                </div>
+                <hr>
+                <h3>カテゴリー別正答率</h3>
+                <table id="stats-category-table">
+                    <thead>
+                        <tr>
+                            <th>カテゴリー</th>
+                            <th>解答数</th>
+                            <th>正解数</th>
+                            <th>正答率 (%)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="stats-category-tbody">
+                        <!-- カテゴリー別統計はJSで生成 -->
+                    </tbody>
+                </table>
+                <hr>
+                <h3>よく間違える問題 (ワースト5)</h3>
+                <ul id="stats-worst-problems-list">
+                    <!-- ワースト問題リストはJSで生成 -->
+                    <li>データがありません。</li>
+                </ul>
+                <button id="back-to-menu-from-stats-btn">メインメニューに戻る</button>
+            </section>
+
+            <!-- 問題集管理画面 (New Section) -->
+            <section id="quiz-set-view" class="view">
+                <h2>問題集管理</h2>
+                <button id="create-new-quiz-set-btn">新規問題集作成</button>
+                <div id="quiz-set-list-area">
+                    <h3>保存済み問題集
+                        <button id="sort-quiz-set-asc-btn" class="sort-btn">名前昇順</button>
+                        <button id="sort-quiz-set-desc-btn" class="sort-btn">名前降順</button>
+                    </h3>
+                    <ul id="quiz-set-list">
+                        <!-- 問題集リストはJSで生成 -->
+                        <li>問題集がありません。</li>
+                    </ul>
+                </div>
+                <button id="back-to-menu-from-quiz-set-btn">メインメニューに戻る</button>
+            </section>
+
+            <!-- 問題集 作成・編集画面 (New Section) -->
+            <section id="quiz-set-editor-view" class="view">
+                <h2 id="quiz-set-editor-title">問題集 作成・編集</h2>
+                <input type="hidden" id="quiz-set-id">
+                <div>
+                    <label for="quiz-set-name">問題集名:</label>
+                    <input type="text" id="quiz-set-name" placeholder="問題集の名前を入力...">
+                </div>
+                <hr>
+                <div>
+                    <h3>問題選択</h3>
+                    <label for="quiz-set-filter-category">カテゴリーで絞り込み:</label>
+                    <select id="quiz-set-filter-category">
+                        <option value="">すべて</option>
+                        <!-- カテゴリーはJSで生成 -->
+                    </select>
+                    <div id="quiz-set-problem-selection-list" style="max-height: 300px; overflow-y: auto; border: 1px solid #ccc; padding: 10px; margin-top: 10px;">
+                        <!-- 問題選択リスト (チェックボックス付き) はJSで生成 -->
+                        <p>問題が登録されていません。</p>
+                    </div>
+                </div>
+                <hr>
+                <button id="save-quiz-set-btn">問題集を保存</button>
+                <button id="cancel-quiz-set-edit-btn">キャンセル (問題集管理へ)</button>
+            </section>
+
+            <!-- クイズ画面 -->
+            <section id="quiz-view" class="view">
+                <h2>クイズ</h2>
+                <div id="category-selection-area">
+                    <label for="quiz-category">カテゴリー選択:</label>
+                    <select id="quiz-category"></select>
+                    <button id="start-selected-quiz-btn">選択したカテゴリーで開始</button>
+                    <button id="start-all-quiz-btn">全問題で開始</button>
+                    <button id="start-incorrect-quiz-btn">間違えた問題で開始</button>
+                    <button id="back-to-menu-from-cat-select-btn" style="background-color: #6c757d; margin-top: 10px;">メインメニューに戻る</button> <!-- Added Back Button -->
+                </div>
+                <div id="quiz-area" style="display: none;">
+                    <p id="quiz-category-display"></p>
+                    <p id="quiz-progress"></p>
+                    <p id="quiz-question"></p>
+                    <button id="quit-quiz-btn" style="background-color: #6c757d; margin-bottom: 10px;">クイズ中止 (メニューへ)</button><br> <!-- Added Quit Button -->
+                    <button id="quiz-true-btn">○</button>
+                    <button id="quiz-false-btn">×</button>
+                    <div id="quiz-feedback" style="display: none;">
+                        <p id="quiz-result"></p>
+                        <p id="quiz-explanation"></p>
+                        <button id="next-question-btn">次の問題へ</button>
+                </div>
+            </div>
+             <div id="quiz-end-area" style="display: none;">
+                <h3>クイズ終了！</h3>
+                <p id="quiz-final-score"></p>
+                <button id="back-to-menu-from-quiz-btn">メニューに戻る</button>
+            </div>
+        </section>
+
+        <!-- 問題編集画面 -->
+        <section id="editor-view" class="view">
+            <h2>問題編集</h2>
+             <div id="category-management-area">
+                  <h3>カテゴリー管理</h3>
+                  <label for="new-category-name" style="display: block; margin-bottom: 5px;">新しいカテゴリー名:</label>
+                  <input type="text" id="new-category-name" placeholder="新しいカテゴリー名">
+                  <button id="add-category-btn">カテゴリー追加</button>
+                  <label for="category-list-edit" style="display: block; margin-top: 10px;">登録済みカテゴリー:</label>
+                 <select id="category-list-edit"></select>
+                  <button id="delete-category-btn">選択カテゴリー削除</button>
+             </div>
+              <hr>
+            <div id="problem-form-area">
+                <h3>問題追加・編集</h3>
+                <input type="hidden" id="problem-id">
+                <label for="problem-category">カテゴリー:</label>
+                <select id="problem-category"></select><br>
+                <label for="problem-question">問題文:</label><br>
+                <textarea id="problem-question" rows="3" cols="50"></textarea><br>
+                <label>答え:</label>
+                <input type="radio" id="problem-answer-true" name="problem-answer" value="true" checked> <label for="problem-answer-true">○</label>
+                <input type="radio" id="problem-answer-false" name="problem-answer" value="false"> <label for="problem-answer-false">×</label><br>
+                <label for="problem-explanation">解説:</label><br>
+                <textarea id="problem-explanation" rows="3" cols="50"></textarea><br>
+                <button id="save-problem-btn">保存</button>
+                <button id="clear-form-btn">クリア</button>
+            </div>
+            <hr>
+             <div id="problem-list-area">
+                <h3>問題一覧</h3>
+                  <label for="filter-category">カテゴリーで絞り込み:</label>
+                  <select id="filter-category">
+                      <option value="">すべて</option>
+                  </select>
+                  <label for="search-question" style="margin-left: 10px;">問題文で検索:</label>
+                  <input type="text" id="search-question" placeholder="検索キーワードを入力..." style="width: 200px; display: inline-block;">
+                 <table id="problem-table">
+                     <thead>
+                         <tr>
+                             <th data-sort-key="category" class="sortable-header">カテゴリー <span class="sort-indicator"></span></th>
+                             <th data-sort-key="question" class="sortable-header">問題文 <span class="sort-indicator"></span></th>
+                             <th data-sort-key="answer" class="sortable-header">答え <span class="sort-indicator"></span></th>
+                             <th>操作</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- 問題リストはJSで生成 -->
+                    </tbody>
+                </table>
+            </div>
+            <hr>
+             <div id="import-export-area">
+                 <h3>インポート・エクスポート</h3>
+                 <label for="import-file">CSVファイルからインポート:</label>
+                 <input type="file" id="import-file" accept=".csv">
+                 <a href="#" id="show-csv-format-info" style="font-size: 0.9em; margin-left: 10px;">CSVフォーマット詳細 (AIプロンプト例)</a>
+                 <br>
+                 <div id="csv-format-info" style="display:none; margin-top: 10px; padding: 10px; border: 1px solid #eee; background-color: #f9f9f9; white-space: pre-wrap; font-family: monospace, monospace;">以下のテキスト群を、指定するCSVフォーマットに厳密に従って変換してください。
+
+**入力テキスト:**
+[ここに変換したい問題文のテキスト群を貼り付ける]
+
+**出力CSVフォーマットのルール:**
+
+1.  **エンコーディング:** UTF-8
+2.  **1行目 (ヘッダー行):** 必ず以下の文字列のみを出力してください。変更や追加はしないでください。
+    `category,question,answer,explanation`
+3.  **2行目以降 (データ行):**
+    *   各行は1つの問題を表し、必ず「カテゴリー」「問題文」「答え」「解説」の4つのフィールド（列）で構成してください。
+    *   各フィールドはカンマ (`,`) で区切ってください。
+    *   **フィールドの囲み:**
+        *   「カテゴリー」「問題文」「解説」の各フィールドの内容は、**必ず**ダブルクォーテーション (`"`) で囲んでください。
+        *   「答え」のフィールド（`TRUE` または `FALSE`）は、ダブルクォーテーションで囲まないでください。
+    *   **フィールド内の特殊文字:**
+        *   「カテゴリー」「問題文」「解説」フィールド内にダブルクォーテーション (`"`) が含まれる場合は、そのダブルクォーテーションを2つ続けて (`""`) 表現してください。
+        *   フィールド内にカンマ (`,`) や改行が含まれる場合でも、フィールド全体がダブルクォーテーションで囲まれていれば問題ありません。
+    *   **答えフィールド:**
+        *   「答え」フィールドには、必ず大文字で `TRUE` または `FALSE` のいずれかのみを記述してください。他の文字列は使用しないでください。
+    *   **空のフィールドの扱い:** もし解説がない場合など、フィールドが空になる場合は、空のダブルクォーテーション (`""`) にしてください（答えフィールドを除く）。
+    *   **余分な行の禁止:** ヘッダー行とデータ行以外に、説明文や空行などをCSVデータ内に含めないでください。
+
+**出力例 (この例に厳密に従ってください):**
+"動物性食品","サンプル問題文、カンマ含む","TRUE","サンプル解説文、ここにもカンマ。"
+"食品衛生法","別の問題文","FALSE","別の解説文"
+
+**指示:**
+上記のルールに従い、入力テキストをCSVフォーマットに変換して、その結果のみを出力してください。前置きや後書き、ルールの再記述などは不要です。</div>
+                 <button id="export-csv-btn" style="margin-top:10px;">CSV形式でエクスポート</button>
+                 <!-- <button id="export-json-btn">JSON形式でエクスポート</button> -->
+             </div>
+             <hr>
+            <div id="generate-csv-area">
+                <h3>テキストからCSV生成</h3>
+                <p>以下のテキストエリアに、指定のフォーマットで問題データを貼り付け、CSVファイルを生成・ダウンロードできます。<br>
+                   フォーマット: <code>category,question,answer(TRUE/FALSE),explanation</code> (1行に1問)<br>
+                    注意: 問題文や解説文にカンマ(,)が含まれる場合は、その項目をダブルクォーテーション(")で囲んでください。
+                 </p>
+                 <label for="csv-text-input" style="display: block; margin-bottom: 5px;">CSVデータ入力:</label>
+                 <textarea id="csv-text-input" rows="10" cols="80" placeholder="ここにCSV形式のテキストを貼り付け..."></textarea><br>
+                 <button id="generate-csv-from-text-btn">テキストからCSV生成</button>
+             </div>
+            <button id="back-to-menu-from-editor-btn">メニューに戻る</button>
+        </section>
+
+        <!-- 解答履歴画面 -->
+        <section id="history-view" class="view">
+            <h2>解答履歴</h2>
+             <label for="filter-history-category">カテゴリーで絞り込み:</label>
+             <select id="filter-history-category">
+                 <option value="">すべて</option>
+             </select>
+             <label for="filter-history-result">結果で絞り込み:</label>
+             <select id="filter-history-result">
+                 <option value="">すべて</option>
+                 <option value="correct">正解のみ</option>
+                 <option value="incorrect">不正解のみ</option>
+             </select>
+             <button id="clear-history-btn">履歴全削除</button>
+            <table id="history-table">
+                <thead>
+                    <tr>
+                        <th>日時</th>
+                        <th>カテゴリー</th>
+                        <th>問題文</th>
+                        <th>解答</th>
+                        <th>正誤</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- 履歴リストはJSで生成 -->
+                </tbody>
+            </table>
+            <button id="back-to-menu-from-history-btn">メニューに戻る</button>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 クイズアプリ</p>
+         <p>&copy; 2025 クイズアプリ</p>
+         <div style="text-align: right; padding-right: 20px;">
+             <label for="dark-mode-toggle">ダークモード:</label>
+             <input type="checkbox" id="dark-mode-toggle">
+         </div>
+     </footer>
+
+     <script src="storage.js"></script>
+      <script src="quiz.js"></script>
+      <script src="editor.js"></script>
+       <script src="history.js"></script>
+       <script src="quizSetManager.js"></script>
+       <script src="statistics.js"></script>
+       <script src="main.js"></script>
+  </body>
+ </html>
